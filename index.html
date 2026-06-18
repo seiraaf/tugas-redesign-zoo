@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redesign Lengkap - Kebun Binatang Nusantara</title>
+    <!-- Google Fonts untuk Tipografi Premium yang Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f4;
+            color: #2d3748;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Navbar Section (Sesuai Menu Asli & Font Modern) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e4620;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2e7d32;
+        }
+
+        .btn-ticket-nav {
+            background-color: #2e7d32;
+            color: #ffffff !important;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-ticket-nav:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        /* Fixed Promo Badge di Pojok Kiri */
+        .promo-badge {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: #e65100;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 2. Hero Section (Revisi: Background Foto Binatang Nyambung) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.45)), 
+                        url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin-bottom: 25px;
+            font-weight: 300;
+            opacity: 0.95;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .hero .btn-main {
+            background-color: #ff9800;
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .hero .btn-main:hover {
+            background-color: #e65100;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+        }
+
+        /* Global Layout Container & Typography */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #1e4620;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: #ff9800;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        /* 3. Satwa Section Layout */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px 20px;
+            border: 1px solid #cbd5e0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.1);
+        }
+
+        .satwa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .satwa-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .satwa-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .satwa-img-wrapper {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .satwa-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .satwa-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .satwa-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .satwa-info h3 {
+            font-size: 18px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .satwa-info p {
+            color: #718096;
+            font-size: 13.5px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .btn-detail {
+            display: block;
+            text-align: center;
+            background-color: #f0f4f0;
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-detail:hover {
+            background-color: #2e7d32;
+            color: #ffffff;
+        }
+
+        /* 4. Peta Zona Satwa Section (Revisi: Langsung Gambar Peta Utuh) */
+        .map-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-top: 40px;
+        }
+
+        .map-image-container {
+            width: 100%;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .map-image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-footer-info {
+            background-color: #f8fafc;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            color: #4a5568;
+            font-weight: 500;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .map-footer-info {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* 5. Tabel Harga Tiket Section */
+        .ticket-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-top: 40px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #1e4620;
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background-color: #f7fafc;
+        }
+
+        /* 6. Formulir Pembelian Tiket Online */
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-top: 40px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .booking-form { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .form-group.full-width { grid-column: span 1; }
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], input[type="email"] {
+            padding: 12px 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .form-actions {
+            grid-column: span 2;
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-actions { grid-column: span 1; flex-direction: column; }
+        }
+
+        .btn-submit {
+            flex: 1;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn-submit:hover { background-color: #1b5e20; }
+
+        .btn-cs {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn-cs:hover { background-color: #01579b; }
+
+        /* 7. Ulasan & FAQ Section */
+        .review-faq-section {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .review-faq-section { grid-template-columns: 1fr; }
+        }
+
+        .review-box, .faq-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .review-item {
+            border-bottom: 1px solid #edf2f7;
+            padding: 15px 0;
+        }
+
+        .review-item:last-child { border-bottom: none; }
+
+        .stars { color: #ff9800; font-size: 14px; margin-bottom: 4px; }
+        .review-text { font-size: 13.5px; color: #4a5568; font-style: italic; }
+        .reviewer { font-size: 12px; font-weight: 600; color: #718096; margin-top: 4px; }
+
+        .faq-item { margin-bottom: 15px; }
+        .faq-question { font-weight: 600; font-size: 14px; color: #1e4620; margin-bottom: 4px; }
+        .faq-answer { font-size: 13px; color: #718096; }
+
+        /* 8. Footer Section */
+        footer {
+            background-color: #112a12;
+            color: #ffffff;
+            padding: 50px 20px 30px 20px;
+            margin-top: 60px;
+            font-size: 13.5px;
+            border-top: 5px solid #ff9800;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: #ff9800;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; opacity: 0.8; }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            opacity: 0.6;
+            font-size: 12.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Promo -->
+    <div class="promo-badge">🎉 PROMO: DISKON 10% HARI INI!</div>
+
+    <!-- Navigasi Utama -->
+    <nav>
+        <div class="logo">🌿 KBN NUSANTARA</div>
+        <div class="nav-links">
+            <a href="#">Beranda</a>
+            <a href="#satwa">Koleksi Satwa</a>
+            <a href="#tiket" class="btn-ticket-nav">Tiket</a>
+        </div>
+    </nav>
+
+    <!-- Banner Utama / Hero Section -->
+    <header class="hero">
+        <h1>Kebun Binatang Nusantara</h1>
+        <p>Jelajahi keindahan alam liar dan edukasi satwa interaktif yang aman, nyaman, dan menyenangkan untuk seluruh keluarga Anda.</p>
+        <a href="#tiket" class="btn-main">Beli Tiket Sekarang</a>
+    </header>
+
+    <!-- Konten Utama Halaman -->
+    <main class="container">
+        
+        <!-- Section 1: Daftar Satwa -->
+        <section id="satwa" style="margin-bottom: 60px;">
+            <h2 class="section-title">Daftar Satwa Kami</h2>
+            <p class="section-subtitle">Kenali lebih dekat ragam fauna eksotis dari seluruh belahan dunia</p>
+
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Cari nama satwa di sini...">
+            </div>
+
+            <div class="satwa-grid">
+                <div class="satwa-card">
+                    <div class="satwa-img-wrapper"><img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=500&q=80" alt="Singa"></div>
+                    <div class="satwa-info">
+                        <h3>Singa Afrika</h3>
+                        <p>Hewan buas yang gagah, hidup berkelompok, dan mendiami area savana terbuka Afrika.</p>
+                        <a href="#" class="btn-detail">Lihat Detail Info</a>
+                    </div>
+                </div>
+                <div class="satwa-card">
+                    <div class="satwa-img-wrapper"><img src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=500&q=80" alt="Gajah"></div>
+                    <div class="satwa-info">
+                        <h3>Gajah Sumatra</h3>
+                        <p>Mamalia darat terbesar yang cerdas dan memiliki peran penting menjaga ekosistem hutan kita.</p>
+                        <a href="#" class="btn-detail">Lihat Detail Info</a>
+                    </div>
+                </div>
+                <div class="satwa-card">
+                    <div class="satwa-img-wrapper"><img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=500&q=80" alt="Jerapah"></div>
+                    <div class="satwa-info">
+                        <h3>Jerapah</h3>
+                        <p>Hewan tertinggi di dunia dengan leher panjang ikonik untuk menjangkau daun tinggi segar.</p>
+                        <a href="#" class="btn-detail">Lihat Detail Info</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Peta Zona Wilayah -->
+        <section id="peta" class="map-section">
+            <h2 class="section-title">Peta Informasi Zona Satwa</h2>
+            <p class="section-subtitle">Gunakan panduan peta wilayah bawah ini untuk mempermudah petualangan Anda</p>
+            
+            <div class="map-image-container">
+                <!-- Gambar Ilustrasi Lanskap Hutan Representasi Peta Taman Satwa -->
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Peta Kebun Binatang Nusantara">
+                <div class="map-footer-info">
+                    <span>📍 Lokasi Saat Ini: Gerbang Utama (Sisi Selatan)</span>
+                    <span>Peta fisik cetak tersedia gratis di Loket Tiket Masuk.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Tabel Harga Tiket Resmi -->
+        <section id="tiket" class="ticket-section">
+            <h2 class="section-title">Harga Tiket Masuk Resmi 2026</h2>
+            <p class="section-subtitle">Daftar harga tiket masuk transparan berdasarkan kategori pengunjung</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategori Pengunjung</th>
+                            <th>Hari Kerja (Weekday)</th>
+                            <th>Akhir Pekan (Weekend)</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Anak-anak (3 - 12 Tahun)</td>
+                            <td>Rp45.000</td>
+                            <td>Rp65.000</td>
+                            <td>Wajib didampingi orang dewasa</td>
+                        </tr>
+                        <tr>
+                            <td>Dewasa (Umum)</td>
+                            <td>Rp60.000</td>
+                            <td>Rp80.000</td>
+                            <td>Tarif normal</td>
+                        </tr>
+                        <tr>
+                            <td>Lansia (> 60 Tahun)</td>
+                            <td>Rp40.000</td>
+                            <td>Rp55.000</td>
+                            <td>Wajib menunjukkan KTP elektronik</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: Formulir Pembelian Tiket Online -->
+        <section class="form-section">
+            <h2 class="section-title">Formulir Pembelian Tiket Online</h2>
+            <p class="section-subtitle">Amankan tiket Anda tanpa antre lama di gerbang masuk utama</p>
+            
+            <form class="booking-form" onsubmit="event.preventDefault(); alert('Tiket berhasil dipesan secara simulasi!');">
+                <div class="form-group full-width">
+                    <label>Nama Lengkap (Sesuai KTP)</label>
+                    <input type="text" placeholder="Masukkan nama lengkap Anda..." required>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah Tiket Dewasa</label>
+                    <input type="number" min="0" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Jumlah Tiket Anak</label>
+                    <input type="number" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Kunjungan</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Email Aktif</label>
+                    <input type="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Nomor WhatsApp (+62)</label>
+                    <input type="text" placeholder="81234567xxx" required>
+                </div>
+                <div class="form-actions full-width">
+                    <button type="submit" class="btn-submit">Proses Pembayaran Tiket</button>
+                    <a href="https://wa.me/123456789" target="_blank" class="btn-cs">Hubungi CS via WA</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 5: Ulasan Pengunjung & FAQ -->
+        <section class="review-faq-section">
+            <div class="review-box">
+                <h3 style="color:#1e4620; margin-bottom:15px;">Ulasan Pengunjung</h3>
+                <div class="review-item">
+                    <div class="stars">⭐⭐⭐⭐⭪</div>
+                    <p class="review-text">"Sangat bersih, anak-anak suka sekali melihat gajah dan jerapah. Tempat edukasi keluarga terbaik!"</p>
+                    <div class="reviewer">- Budi S.</div>
+                </div>
+                <div class="review-item">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Fasilitas pemesanan tiket online barunya sangat membantu, tidak perlu antre panjang di lokasi."</p>
+                    <div class="reviewer">- Ani W.</div>
+                </div>
+            </div>
+
+            <div class="faq-box">
+                <h3 style="color:#1e4620; margin-bottom:15px;">Pertanyaan Umum (FAQ)</h3>
+                <div class="faq-item">
+                    <p class="faq-question">Apakah boleh membawa makanan dari luar?</p>
+                    <p class="faq-answer">Tidak diperbolehkan demi menjaga kebersihan lingkungan kandang alami satwa.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-question">Apakah ada fasilitas toilet ramah difabel?</p>
+                    <p class="faq-answer">Ya, toilet ramah difabel tersedia lengkap di area pusat informasi dan kantin utama.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bagian Footer Struktur Baru -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Tentang Kami</h4>
+                <p style="opacity: 0.8; font-size:13px;">Kebun Binatang Nusantara berkomitmen dalam bidang konservasi, edukasi, dan rekreasi alam ramah lingkungan terbaik di Indonesia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan</h4>
+                <ul>
+                    <li>Tiket Online</li>
+                    <li>Sewa Buggy Car</li>
+                    <li>Edukasi Satwa</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <ul>
+                    <li>Jl. Konservasi No. 21, Nusantara</li>
+                    <li>info@kbnnusantara.id</li>
+                    <li>021-1234567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kebun Binatang Nusantara. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
